@@ -18,11 +18,20 @@ h3 { margin: 8px 0; }
 .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 .nav-links a:hover { color: #f97316; }
 .container { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
+.restaurant-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 20px; }
+.restaurant-heading h2, .restaurant-heading p { margin-bottom: 4px; }
+.restaurant-search { flex: 0 1 320px; }
+.restaurant-search input { margin: 0; background: #fff; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
 .sticky { position: sticky; top: 16px; }
-@media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+@media (max-width: 800px) {
+  .two-col { grid-template-columns: 1fr; }
+  .restaurant-heading { align-items: stretch; flex-direction: column; }
+  .restaurant-search { flex-basis: auto; }
+}
 
 /* Cards */
 .card { display: block; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 14px; }

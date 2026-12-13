@@ -6,6 +6,7 @@ import api, { errMsg } from '../../api';
 export default function Restaurants() {
   const [list, setList] = useState(null);
   const [error, setError] = useState('');
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     api.get('/restaurants').then((r) => setList(r.data)).catch((e) => setError(errMsg(e)));
@@ -14,12 +15,38 @@ export default function Restaurants() {
   if (error) return <p className="error">{error}</p>;
   if (!list) return <p>Loading...</p>;
 
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const filteredList = list.filter((restaurant) =>
+    [restaurant.name, restaurant.description, restaurant.address]
+      .some((value) => (value || '').toLocaleLowerCase().includes(normalizedQuery))
+  );
+
   return (
     <div>
-      <h2>Open restaurants</h2>
+      <div className="restaurant-heading">
+        <div>
+          <h2>Open restaurants</h2>
+          <p className="muted">Find something delicious near you.</p>
+        </div>
+        {list.length > 0 && (
+          <label className="restaurant-search">
+            <span className="visually-hidden">Search restaurants</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search restaurants"
+              aria-label="Search restaurants"
+            />
+          </label>
+        )}
+      </div>
       {list.length === 0 && <p className="muted">No restaurants are open right now.</p>}
+      {list.length > 0 && filteredList.length === 0 && (
+        <p className="muted" role="status">No restaurants match “{query.trim()}”. Try another search.</p>
+      )}
       <div className="grid">
-        {list.map((r) => (
+        {filteredList.map((r) => (
           <Link key={r._id} to={`/restaurants/${r._id}`} className="card restaurant-card">
             <h3>{r.name}</h3>
             <p>{r.description}</p>
