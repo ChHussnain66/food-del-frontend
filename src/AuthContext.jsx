@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
+import { API_URL } from './api';
 
 const AuthContext = createContext(null);
 
@@ -11,7 +12,8 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (!user || !token) return;
-    const s = io({ auth: { token } }); // same host; Vite forwards it to the backend
+    // Dev: same host (Vite forwards it). Production: the Render backend.
+    const s = API_URL ? io(API_URL, { auth: { token } }) : io({ auth: { token } });
     setSocket(s);
     return () => {
       s.disconnect();
