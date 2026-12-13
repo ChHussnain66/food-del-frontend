@@ -1,9 +1,9 @@
 // Change these to suit your city and currency
 export const DEFAULT_CENTER = [24.8607, 67.0011]; // Karachi
-export const CURRENCY = '$';
+export const CURRENCY = 'Rs';
 // Address search only looks in this country ('pk' = Pakistan). Use '' to search worldwide.
 export const GEOCODE_COUNTRY = 'pk';
-export const money = (n) => `${CURRENCY}${Number(n || 0).toFixed(2)}`;
+export const money = (n) => `${CURRENCY} ${Math.round(Number(n || 0)).toLocaleString('en-PK')}`;
 
 // Straight-line distance in km (same formula as the backend)
 export function distanceKm(a, b) {

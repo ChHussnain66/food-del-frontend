@@ -66,7 +66,7 @@ export default function MenuManager() {
         <h3>{editingId ? 'Edit item' : 'Add item'}</h3>
         <input placeholder="Name" value={form.name} onChange={set('name')} required />
         <input placeholder="Description" value={form.description} onChange={set('description')} />
-        <input type="number" step="0.01" min="0" placeholder="Price" value={form.price} onChange={set('price')} required />
+        <input type="number" step="1" min="0" placeholder="Price (Rs)" value={form.price} onChange={set('price')} required />
         <input placeholder="Category (e.g. Pizza, Drinks)" value={form.category} onChange={set('category')} />
         <label className="check"><input type="checkbox" checked={form.available} onChange={set('available')} /> Available to order</label>
         {error && <p className="error">{error}</p>}
